@@ -42,4 +42,15 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    /**
+     * Configure the user as the library staff account.
+     */
+    public function pustakawan(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Pustakawan Perpusda',
+            'email' => 'pustakawan@perpusda-sleman.test',
+        ]);
+    }
 }

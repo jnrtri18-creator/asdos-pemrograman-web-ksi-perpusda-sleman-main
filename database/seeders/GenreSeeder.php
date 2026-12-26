@@ -12,8 +12,15 @@ class GenreSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (['Umum', 'Fiksi', 'Nonfiksi', 'Pengembangan Diri'] as $name) {
-            Genre::firstOrCreate(['name' => $name]);
+        foreach ([
+            'Umum',
+            'Fiksi',
+            'Nonfiksi',
+            'Pengembangan Diri',
+            'Sejarah',
+            'Sains & Teknologi',
+        ] as $name) {
+            Genre::query()->firstOrCreate(['name' => $name]);
         }
     }
 }

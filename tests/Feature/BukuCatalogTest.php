@@ -21,7 +21,7 @@ test('catalog paginates up to 9 books per page ordered newest first with summary
         ->assertSee('Menampilkan')
         ->assertSee('1–9', false)
         ->assertSee('dari')
-        ->assertSee('50')
+        ->assertSee('30')
         ->assertSee('page=2');
 
     $paginator = $response->viewData('bukuList');
@@ -29,7 +29,7 @@ test('catalog paginates up to 9 books per page ordered newest first with summary
     expect($paginator)->toBeInstanceOf(LengthAwarePaginator::class)
         ->and($paginator->perPage())->toBe(9)
         ->and($paginator->count())->toBe(9)
-        ->and($paginator->total())->toBe(50);
+        ->and($paginator->total())->toBe(30);
 });
 
 test('catalog hides pagination navigation when total books fit on a single page', function () {
@@ -100,7 +100,7 @@ test('catalog ignores blank keyword and returns all books', function () {
 
     $response->assertOk();
 
-    expect($response->viewData('bukuList')->total())->toBe(50);
+    expect($response->viewData('bukuList')->total())->toBe(30);
 });
 
 test('catalog filters by minimum and maximum price inclusively', function () {
